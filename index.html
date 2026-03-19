@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delícias da Filó</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+header{background:#6b3e26;color:#fff;padding:15px;text-align:center;font-size:18px;font-weight:bold}
+.container{padding:15px}
+.card{background:#fff;border-radius:16px;padding:15px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.btn{display:block;margin-top:10px;padding:12px;background:#25D366;color:#fff;text-align:center;border-radius:10px;font-weight:bold;border:none}
+.hidden{display:none}
+.top{background:#ffefc2;padding:10px;text-align:center;font-weight:bold}
+.back{background:#333;color:white;padding:10px;border:none;border-radius:8px;margin-bottom:10px}
+.cart{position:fixed;bottom:15px;right:15px;background:#25D366;color:white;padding:15px;border-radius:50px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.total{position:fixed;bottom:15px;left:15px;background:black;color:white;padding:15px;border-radius:12px}
+select,input{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #ddd}
+.pix{background:#fff;border:2px dashed #25D366;padding:10px;border-radius:10px;margin-top:10px;text-align:center}
+.copy{background:#25D366;color:white;padding:8px;border:none;border-radius:8px;margin-top:5px;width:100%}
+</style>
+</head>
+
+<body>
+<header>🍫 Delícias da Filó</header>
+<div class="top">⏳ Tempo restante: <span id="timer"></span></div>
+
+<div class="container" id="home">
+<div class="card" onclick="abrir('tradicional')">🥚 Ovos Tradicionais</div>
+<div class="card" onclick="abrir('trufado')">🍫 Ovos Trufados</div>
+<div class="card" onclick="abrir('colher')">🥄 Ovos de Colher</div>
+</div>
+
+<div class="container hidden" id="tradicional">
+<button class="back" onclick="voltar()">⬅ Voltar</button>
+<h2>🥚 Tradicional</h2>
+<div class="card">150g - R$40<button class="btn" onclick="add('Tradicional 150g',40)">Adicionar</button></div>
+<div class="card">250g - R$50<button class="btn" onclick="add('Tradicional 250g',50)">Adicionar</button></div>
+</div>
+
+<div class="container hidden" id="trufado">
+<button class="back" onclick="voltar()">⬅ Voltar</button>
+<h2>🍫 Trufado</h2>
+<div class="card">250g - R$55<select id="s1"><option>Brigadeiro</option><option>Nutella</option></select><button class="btn" onclick="add('Trufado '+document.getElementById('s1').value,55)">Adicionar</button></div>
+</div>
+
+<div class="container hidden" id="colher">
+<button class="back" onclick="voltar()">⬅ Voltar</button>
+<h2>🥄 Colher</h2>
+<div class="card">250g - R$55<select id="c1"><option>Brigadeiro</option><option>Oreo</option></select><button class="btn" onclick="add('Colher '+document.getElementById('c1').value,55)">Adicionar</button></div>
+</div>
+
+<div class="container">
+<h3>🧍 Dados</h3>
+<input id="nome" placeholder="Nome">
+<input id="endereco" placeholder="Endereço">
+<select id="pagamento"><option>Pix</option><option>Dinheiro</option></select>
+
+<div class="pix">
+PIX: 31990900541
+<button class="copy" onclick="copiarPix()">📋 Copiar PIX</button>
+</div>
+</div>
+
+<div class="total" id="total">Total: R$0</div>
+<div class="cart" onclick="finalizar()">🛒 Finalizar</div>
+
+<script>
+let carrinho=[];let total=0;
+
+function abrir(x){document.getElementById('home').classList.add('hidden');document.getElementById(x).classList.remove('hidden')}
+function voltar(){document.querySelectorAll('.container').forEach(c=>c.classList.add('hidden'));document.getElementById('home').classList.remove('hidden')}
+function add(item,preco){carrinho.push(item);total+=preco;document.getElementById('total').innerText='Total: R$'+total}
+
+function finalizar(){if(!carrinho.length)return alert('Carrinho vazio');
+let nome=document.getElementById('nome').value;
+let end=document.getElementById('endereco').value;
+let pag=document.getElementById('pagamento').value;
+let txt=encodeURIComponent('Pedido:\n'+carrinho.join('\n')+'\nTotal: R$'+total+'\nNome:'+nome+'\nEnd:'+end+'\nPag:'+pag);
+window.open('https://wa.me/5531990900541?text='+txt)}
+
+function copiarPix(){navigator.clipboard.writeText('31990900541');alert('PIX copiado!')}
+
+// CONTADOR
+let fim = new Date();
+fim.setHours(fim.getHours()+24);
+setInterval(()=>{
+let agora = new Date();
+let diff = fim - agora;
+let h = Math.floor(diff/1000/60/60);
+let m = Math.floor(diff/1000/60)%60;
+let s = Math.floor(diff/1000)%60;
+document.getElementById('timer').innerText = `${h}h ${m}m ${s}s`;
+},1000);
+</script>
+
+</body>
+</html>
